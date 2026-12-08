@@ -283,4 +283,12 @@ div.intro{--sqh-barre:var(--sqh-b1);--sqh-fond:var(--sqh-f1)}
    Entrée et sortie de l'énoncé = À connaître ; contraintes = Complément ; indice et solution = Pratique, titre sans fond propre. */
 .constraint.donnee{--sqh-barre:var(--sqh-b1);--sqh-fond:var(--sqh-f1)}
 :is(details.indice,details.solution,details.sol)>summary{background:transparent !important}
+/* 8 décembre 2026, demande de Julien : les accueils (portail, Python, SQL, R) portent aussi les niveaux.
+   Bandeau d'accueil = À connaître ; préparation à l'examen CoderPad = Vigilance ; « Thèmes » et « Avant de commencer » = Complément.
+   Les cartes de navigation (langages, niveaux, thèmes, chapitres, bac à sable) restent des cartes. */
+div.hero{--sqh-barre:var(--sqh-b1);--sqh-fond:var(--sqh-f1)}
+a.examen:not(.carte),a.carte.examen[href="coderpad.html"]{--sqh-barre:var(--sqh-bv);--sqh-fond:var(--sqh-fv)}
+div.colonnes>div.bloc{--sqh-barre:var(--sqh-b3);--sqh-fond:var(--sqh-f3)}
+:is(div.hero,a.examen:not(.carte),a.carte.examen[href="coderpad.html"],div.colonnes>div.bloc){background:var(--sqh-fond) !important;color:var(--sqh-texte);
+  border:0 !important;border-left:6px solid var(--sqh-barre) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
 /* ═══ Fin des blocs hiérarchisés ═══ */
