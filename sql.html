@@ -548,6 +548,46 @@ pre.apercu{margin:6px 0 0;padding:8px 10px;background:var(--panel2);border:1px s
 .z-enonce .cadre-select{font-size:14px;color:var(--muted)}
 .bac-seul{display:none} body.bac .bac-seul{display:inline}
 .barre-exo #versIntro{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+/* Résultat de « Tous les tests », au-dessus des boutons, hors de la partie qui défile (1er décembre 2026) */
+.z-tests .verdict-tests{flex:none;margin:0;padding:8px 14px;border-radius:0;border-width:1px 0 0;font-size:14.5px;line-height:1.4}
+.z-tests .verdict-tests[hidden]{display:none}
+.z-tests .verdict-tests b{font-weight:700}
+.z-tests .verdict-tests .motif{display:block;font-weight:400;font-size:13.5px}
+/* Carnet d'enquête : les indices des étapes validées, dans l'ordre d'obtention (1er décembre 2026) */
+.barre-exo #ouvrirCarnet[hidden]{display:none}
+.barre-exo #ouvrirCarnet{margin-left:auto}
+.barre-exo #ouvrirCarnet[aria-expanded="true"]{background:var(--lavande);border-color:var(--violet);color:var(--violet)}
+#carnet{position:fixed;top:72px;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));z-index:40;
+  display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#carnet[hidden]{display:none}
+#carnet .carnet-tete{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#carnet .carnet-tete h3{margin:0;font-size:16px;color:var(--violet);white-space:nowrap}
+#carnet .carnet-tete .carnet-nb{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+/* écran large : la page laisse la place au carnet ouvert, rien n'est masqué */
+@media (min-width:1200px){body.carnet-ouvert .page{margin-right:396px}}
+#carnet .carnet-corps{flex:1;min-height:0;overflow:auto;padding:10px 14px 14px}
+#carnet ol{list-style:none;margin:0;padding:0}
+#carnet li{padding:10px 0;border-bottom:1px solid var(--line)}
+#carnet li:last-child{border-bottom:0}
+#carnet .rang{display:inline-block;min-width:22px;margin-right:6px;font-weight:700;color:var(--violet)}
+#carnet .origine{font-size:13px;color:var(--muted);margin:2px 0 6px}
+#carnet .origine button{font:inherit;font-size:13px;padding:0;border:0;background:none;color:var(--bleu);text-decoration:underline;cursor:pointer}
+#carnet table{border-collapse:collapse;font-size:13px;width:100%}
+#carnet th,#carnet td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
+#carnet th{background:var(--sunk);font-weight:600}
+#carnet .reste{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+/* Indice déplié : toutes les lignes, le tableau défile dans le panneau (2 décembre 2026) */
+#carnet .carnet-outils{display:flex;justify-content:flex-end;margin:0 0 4px}
+#carnet .lien{font:inherit;font-size:13px;padding:0;border:0;background:none;color:var(--bleu);text-decoration:underline;cursor:pointer}
+#carnet .tab-indice{max-width:100%;overflow-x:auto}
+#carnet li.deplie .tab-indice{max-height:min(420px,50vh);overflow-y:auto;border-bottom:1px solid var(--line)}
+#carnet li.deplie .tab-indice th{position:sticky;top:0}
+#carnet tr.suite{display:none}
+#carnet li.deplie tr.suite{display:table-row}
+#carnet .vide{color:var(--muted);font-size:14px}
+#carnet .anciennes{font-size:13px;color:var(--muted);margin:12px 0 0}
+@media (max-width:820px){#carnet{top:auto;height:60vh}}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -606,7 +646,13 @@ pre.apercu{margin:6px 0 0;padding:8px 10px;background:var(--panel2);border:1px s
     <button id="exoSuiv" title="Question suivante de la liste">Suivante ›</button>
     <span class="pos" id="posQ"></span>
     <button type="button" id="versIntro">↩ Présentation du thème</button>
+    <button type="button" id="ouvrirCarnet" aria-controls="carnet" aria-expanded="false" hidden>&#128211; Carnet d'enquête <span id="nbCarnet"></span></button>
   </div>
+  <aside id="carnet" aria-label="Carnet d'enquête" hidden>
+    <div class="carnet-tete"><h3>&#128211; Carnet d'enquête</h3><span class="carnet-nb" id="carnetCompte"></span>
+      <button type="button" class="mini" id="fermerCarnet" aria-label="Fermer le carnet">✕</button></div>
+    <div class="carnet-corps" id="carnetCorps"></div>
+  </aside>
   <div class="zones">
     <div class="panel card zone z-enonce">
       <h2 id="titreQ"></h2>
@@ -672,6 +718,7 @@ FROM CONCERT;</textarea>
         <div id="jeux" class="bac-cache"></div>
         <div id="bacResultat" hidden></div>
       </div>
+      <div class="verdict verdict-tests bac-cache" id="verdictTests" role="status" aria-live="polite" hidden></div>
       <div class="actions pied">
         <button class="principal bac-cache" id="run" disabled>&#9654;&#9654; Tous les tests</button>
         <button class="principal" id="bacRun" hidden>&#9654; Exécuter</button>
@@ -783,7 +830,7 @@ FROM CONCERT;</textarea>
         <strong>Conception</strong><br>
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
-        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · 0b329cf</span>
+        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · cf25543</span>
       </div>
     </div>
   </div>
@@ -798,6 +845,7 @@ FROM CONCERT;</textarea>
    SCHEMA et DATA reflètent la base de la question ouverte. */
 let SCHEMA = '', DATA = '', BASES = {}, BANQUE = [], NOTIONS_BANQUE = [], Q = null;
 let REFERENCE = '', JEUX = [], TAGS = [], NOTIONS = [], DEPART = '';
+const APERCU_BANQUE = false;   // l'aperçu de la banque n'existe que sur le serveur (Netlify, 8 décembre 2026)
 let TITRE_EXERCICE = '', ORDRE_LIGNES = true, COLONNES_EXIGEES = [];
 /* Trois rangs, calés sur la progression du cours. Une fiche ne porte qu'un rang :
    le nom de la compétence vit ici seul, et suivra sans douleur la renumérotation
@@ -1068,6 +1116,30 @@ function deverrouillerSolution() {
   if (bloc) bloc.classList.remove('verrouille');
 }
 
+/* Bandeau du résultat, visible sans défiler (1er décembre 2026). Le motif dit
+   en quelques mots ce qui cloche : colonnes, nombre de lignes, ordre, contenu. */
+function verdictTests(classe, texte, motif) {
+  const v = document.getElementById('verdictTests');
+  if (!classe) { v.hidden = true; v.innerHTML = ''; return; }
+  v.className = 'verdict verdict-tests bac-cache ' + classe; v.hidden = false;
+  v.innerHTML = `<b>${texte}</b>${motif ? `<span class="motif">${motif}</span>` : ''}`;
+}
+function motifEchec(l) {
+  if (!l.obtenu && l.v.msg && !/ligne|colonne/.test(l.v.msg)) {
+    const m = String(l.v.msg); return 'erreur SQL, ' + esc(m.length > 90 ? m.slice(0, 90) + '…' : m);
+  }
+  const m = l.v.msg || '';
+  if (/^colonne \d/.test(m)) return 'nom de colonne, ' + esc(m);
+  if (/colonne\(s\) au lieu/.test(m)) return 'colonnes, ' + esc(m);
+  if (/ligne\(s\) au lieu/.test(m)) return 'nombre de lignes, ' + esc(m);
+  if (/première différence/.test(m)) {
+    const tri = r => r ? r.values.map(v => v.map(x => x === null ? '\u0000' : String(x)).join('\u001f')).sort().join('\u001e') : '';
+    if (ORDRE_LIGNES && tri(l.b.attendu) === tri(l.obtenu)) return 'ordre des lignes, les bonnes lignes dans un autre ordre (ORDER BY)';
+    return 'contenu des lignes, ' + esc(m);
+  }
+  return esc(m);
+}
+
 function tester(indices) {
   deverrouillerSolution();
   const req = lireCode();
@@ -1075,6 +1147,7 @@ function tester(indices) {
   const mot = motInterdit(req);
   if (mot) {
     zone.innerHTML = `<div class="verdict ko">${messageInterdit(mot)}</div>`;
+    verdictTests('ko', '✗ Pas encore', 'Requête refusée : seules les requêtes de sélection s’exécutent.');
     return;
   }
   const lignes = indices.map(i => {
@@ -1092,9 +1165,15 @@ function tester(indices) {
     if (!avant.ok && tout && indices.length === bases.length) mesure('reussi', Q.id);
     progression[Q.id] = { ok: avant.ok || (tout && indices.length === bases.length), code: req };
     enregistrer();
+    // Netlify : pas de validation serveur, l'indice s'inscrit au carnet dès que tous les jeux passent (8 décembre 2026)
+    if (tout && indices.length === bases.length) inscrireCarnet(Q, req);
     dessinerListe();
   }
   const echec = lignes.find(l => !l.v.ok);
+  if (tout) verdictTests('ok', `✓ Réussi — ${lignes.length} / ${lignes.length} jeux d'essai`,
+    (BASES[Q && Q.base] || {}).enquete && !APERCU_BANQUE && indices.length === bases.length ? 'Indice ajouté au carnet d’enquête.' : '');
+  else verdictTests('ko', `✗ Pas encore — ${nOk} / ${lignes.length} jeux d'essai`,
+    `${esc(echec.b.titre)} : ${motifEchec(echec)}. Détail ci-dessus.`);
   /* la console se cale sur le premier jeu en échec, pour l'examiner tout de suite */
   const cible = echec ? bases.indexOf(echec.b) : indices[0];
   if (cible >= 0) {
@@ -2131,6 +2210,7 @@ function ouvrirQuestion(id) {
       .filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join('');
   document.getElementById('enonce').innerHTML = Q.enonce;
   document.getElementById('sortie').innerHTML = '';
+  verdictTests('');
   document.getElementById('cOut').innerHTML =
     '<span class="cmt">Exécutez votre requête pour voir ce qu’elle renvoie.</span>';
   blocSolution.classList.add('verrouille');
@@ -2147,6 +2227,7 @@ function ouvrirQuestion(id) {
      l'éditeur réellement visible — c'est le rôle de refresh(). */
   requestAnimationFrame(() => editeur.refresh());
   afficherEtapeSuivante();
+  majCarnet();
   dessinerListe();
   majBarre();
   window.scrollTo({ top: 0 });
@@ -2230,6 +2311,102 @@ document.getElementById('versBac').onclick = () => ouvrirBac();
 /* Mode arène : « ⚔️ Arène » dans l'en-tête crée ou rejoint une arène ; la
    manche suivante se lance depuis la barre de l'arène (4 novembre 2026). */
 function majBoutonArene() {}
+
+/* ── carnet d'enquête (1er décembre 2026) ────────────────────────
+   Chaque étape validée par le serveur y inscrit son indice : ce que la requête
+   juste renvoie sur la base complète (le jeu Exemple). Trois lignes s'affichent,
+   le lien « Voir les N lignes » déplie les autres (2 décembre 2026 : toutes les
+   lignes sont gardées, jusqu'à LIGNES_GARDEES).
+   Rien n'entre pour une étape non validée. Le carnet se garde dans ce navigateur,
+   une clé par enquête ; un stockage refusé n'empêche rien d'autre. */
+const CLE_CARNET = 'codex_sql_carnet_';
+const LIGNES_CARNET = 3;      // lignes affichées d'un indice replié
+const LIGNES_GARDEES = 500;   // lignes gardées d'un indice : le stockage du navigateur est borné
+const DEPLIES = new Set();    // indices dépliés, pour la durée de la page
+function lireCarnet(slug) {
+  try { const c = JSON.parse(localStorage.getItem(CLE_CARNET + slug) || '[]'); return Array.isArray(c) ? c : []; }
+  catch (_) { return []; }
+}
+function garderCarnet(slug, c) { try { localStorage.setItem(CLE_CARNET + slug, JSON.stringify(c)); } catch (_) {} }
+function inscrireCarnet(q, req) {
+  const base = BASES[q.base];
+  if (!base || !base.enquete || q.examen || APERCU_BANQUE || !(Q && Q.id === q.id)) return;
+  const iEx = Math.max(0, JEUX.findIndex(j => !(j.retailler || []).length));
+  const exemple = bases[iEx];
+  if (!exemple) return;
+  const o = jouer(exemple, req);
+  if (o.err) return;
+  const r = o.r || { columns: [], values: [] };
+  const c = lireCarnet(q.base).filter(e => e.id !== q.id);
+  const ancien = lireCarnet(q.base).find(e => e.id === q.id);
+  c.push({ id: q.id, etape: q.etape ?? null, titre: q.titre,
+           colonnes: r.columns, lignes: r.values.slice(0, LIGNES_GARDEES), total: r.values.length, v: 2,
+           quand: ancien ? ancien.quand : Date.now() });
+  c.sort((a, b) => a.quand - b.quand);
+  garderCarnet(q.base, c);
+  majCarnet();
+  const corps = document.getElementById('carnetCorps'), li = corps.querySelector(`button[data-id="${q.id}"]`);
+  if (li) li.closest('li').scrollIntoView({ block: 'nearest' });
+}
+function carnetOuvert(oui) {
+  if (oui === undefined) { try { return localStorage.getItem(CLE_CARNET + 'ouvert') === '1'; } catch (_) { return false; } }
+  try { localStorage.setItem(CLE_CARNET + 'ouvert', oui ? '1' : '0'); } catch (_) {}
+}
+function majCarnet() {
+  const btn = document.getElementById('ouvrirCarnet'), pan = document.getElementById('carnet');
+  const base = Q && BASES[Q.base];
+  const actif = !!(base && base.enquete && !Q.examen && !APERCU_BANQUE && !document.body.classList.contains('arene-verrou'));
+  btn.hidden = !actif;
+  if (!actif) { pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('carnet-ouvert'); return; }
+  const c = lireCarnet(Q.base);
+  const etapes = BANQUE.filter(q => q.base === Q.base);
+  const rangs = Object.fromEntries(etapes.slice().sort((a, b) => (a.etape ?? a.id) - (b.etape ?? b.id)).map((q, i) => [q.id, i + 1]));
+  document.getElementById('nbCarnet').textContent = `(${c.length})`;
+  document.getElementById('carnetCompte').textContent = `${c.length} indice${c.length > 1 ? 's' : ''} · ${etapes.length} étapes`;
+  // un indice inscrit avant le 2 décembre 2026 n'a gardé que ses trois premières lignes
+  const repliable = e => e.lignes.length > LIGNES_CARNET;
+  const tab = e => {
+    if (!e.colonnes.length) return '<p class="reste">Aucune ligne renvoyée.</p>';
+    const ouvert = DEPLIES.has(e.id) && repliable(e);
+    const lignes = e.lignes.map((l, i) => `<tr${i >= LIGNES_CARNET ? ' class="suite"' : ''}>${
+      l.map(x => `<td>${x === null ? '<i>NULL</i>' : esc(String(x))}</td>`).join('')}</tr>`).join('');
+    const pied = e.total === 0 ? '<p class="reste">Aucune ligne renvoyée.</p>'
+      : repliable(e) ? `<p class="reste"><button type="button" class="lien" data-deplier="${e.id}" aria-expanded="${ouvert}">${
+          ouvert ? 'Réduire' : `Voir les ${e.total} lignes`}</button>${
+          e.total > e.lignes.length ? ` · les ${e.lignes.length} premières sont gardées` : ''}</p>`
+      : e.total > e.lignes.length ? `<p class="reste">… ${e.total - e.lignes.length} autre(s) ligne(s), ${e.total} au total. Validez de nouveau l'étape pour les voir toutes.</p>`
+      : '';
+    return `<div class="tab-indice"><table><thead><tr>${e.colonnes.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${lignes}</tbody></table></div>${pied}`;
+  };
+  const repliables = c.filter(repliable);
+  const toutOuvert = repliables.length > 0 && repliables.every(e => DEPLIES.has(e.id));
+  const inscrits = new Set(c.map(e => e.id));
+  const anciennes = etapes.filter(q => progression[q.id] && progression[q.id].ok && !inscrits.has(q.id)).length;
+  document.getElementById('carnetCorps').innerHTML =
+    (repliables.length ? `<div class="carnet-outils"><button type="button" class="lien" id="carnetTout" aria-pressed="${toutOuvert}">${toutOuvert ? 'Tout replier' : 'Tout déplier'}</button></div>` : '')
+    + (c.length ? `<ol>${c.map((e, i) => `<li${DEPLIES.has(e.id) && repliable(e) ? ' class="deplie"' : ''}>
+        <div><span class="rang">${i + 1}.</span><b>${esc(e.titre.replace(/^Enquête \d+ — /, ''))}</b></div>
+        <div class="origine">Obtenu à l'étape ${rangs[e.id] || '?'} · <button type="button" data-id="${e.id}">${esc(e.titre.match(/^Enquête \d+/) ? e.titre.match(/^Enquête \d+/)[0] : 'rouvrir')}</button></div>
+        ${tab(e)}</li>`).join('')}</ol>`
+      : '<p class="vide">Le carnet est vide. Chaque étape validée y inscrit ce que votre requête a révélé.</p>')
+    + (anciennes ? `<p class="anciennes">${anciennes} étape${anciennes > 1 ? 's' : ''} validée${anciennes > 1 ? 's' : ''} avant l'ouverture du carnet : validez-la${anciennes > 1 ? 's' : ''} à nouveau pour y inscrire l'indice.</p>` : '');
+  document.querySelectorAll('#carnetCorps .origine button').forEach(b => b.onclick = () => ouvrirQuestion(+b.dataset.id));
+  document.querySelectorAll('#carnetCorps [data-deplier]').forEach(b => b.onclick = () => {
+    const id = +b.dataset.deplier;
+    DEPLIES.has(id) ? DEPLIES.delete(id) : DEPLIES.add(id);
+    majCarnet();
+    const li = document.querySelector(`#carnetCorps [data-deplier="${id}"]`);
+    if (li) li.closest('li').scrollIntoView({ block: 'nearest' });
+  });
+  const tout = document.getElementById('carnetTout');
+  if (tout) tout.onclick = () => { repliables.forEach(e => toutOuvert ? DEPLIES.delete(e.id) : DEPLIES.add(e.id)); majCarnet(); };
+  const ouvert = carnetOuvert();
+  pan.hidden = !ouvert; btn.setAttribute('aria-expanded', String(ouvert));
+  document.body.classList.toggle('carnet-ouvert', ouvert);
+  setTimeout(() => { calerZones(); if (editeur) editeur.refresh(); }, 0);
+}
+document.getElementById('ouvrirCarnet').onclick = () => { carnetOuvert(document.getElementById('carnet').hidden); majCarnet(); };
+document.getElementById('fermerCarnet').onclick = () => { carnetOuvert(false); majCarnet(); };
 
 /* Les enquêtes se lisent dans l'ordre : chaque question renvoie à la suivante.
    Les bases thématiques ordinaires n'ont pas de fil narratif, on ne leur en

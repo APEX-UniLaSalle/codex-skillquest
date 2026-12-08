@@ -26,12 +26,18 @@
   --line:#CFD9E5;        /* bleu gris éclairci */
   --accent:#FF595D;      /* corail : actions, identité */
   --accent-fort:#E84448; /* corail au survol, 4,6:1 en texte sur blanc */
+  --accent-texte:#EB4F54; /* corail des grands textes (24 px, ou 18,7 px en gras) : 3,6:1 sur blanc ; décision de Julien, 8 novembre 2026 */
+  --accent-petit:#00395C; /* petits textes autrefois en corail : bleu nuit, le corail n'y atteint pas 4,5:1 */
+  --accent-plein:#FF595D; /* fond corail des boutons, texte bleu nuit très sombre : 6,2:1 */
+  --sur-accent:#0D1117;
   --accent-soft:#FFE3E4;
   --link:#4D6386;
-  --link-txt:#2F4A6E;
+  --link-txt:#2F5E88;    /* révision de la charte du 8 novembre 2026 : #2F4A6E se distinguait mal du texte */
+  --filet-actif:#EB4F54; /* filet des éléments actifs, 3,6:1 */
+  --medaille-or:#A87A1E; --medaille-argent:#6F8098; --medaille-bronze:#A0623A;
   --ok:#2F5E88;          /* réussite : bleu ardoise foncé, pas de vert dans la palette */
   --ok-soft:#DCE6F2;
-  --ko:#D8373B;
+  --ko:#A8484B;          /* erreurs : brique sourde, 5,7:1 sur blanc (8 novembre 2026) */
   --ko-soft:#FFE3E4;
   --warn:#2F4A6E;        /* avertissements : bleu ardoise sur fond lilas */
   --warn-soft:#EBD5ED;
@@ -63,9 +69,15 @@
   --line:#27496A;
   --accent:#FF595D;
   --accent-fort:#FF7A7D;
+  --accent-texte:#EB4F54; /* même corail que les titres de jour et les logos ; 3,9:1 sur les panneaux de nuit, assez pour un grand texte */
+  --accent-petit:#FF7A7D;
+  --accent-plein:#FF595D;
+  --sur-accent:#0D1117;
   --accent-soft:#4A2630;
   --link:#A4B7CD;
-  --link-txt:#C9D6E5;
+  --link-txt:#8FB3D9;
+  --filet-actif:#FF7A7D;
+  --medaille-or:#E3B860; --medaille-argent:#C2CEDB; --medaille-bronze:#D9915F;
   --ok:#8FB3D9;          /* réussite en nuit : bleu clair */
   --ok-soft:#1C3D5C;
   --ko:#FF7A7D;
@@ -93,7 +105,7 @@ header h1::before{content:none}
 .bac-carte .num,.examen .num,.niv .num,footer h2{font-family:var(--ui);letter-spacing:.06em;text-transform:uppercase;font-weight:600;font-size:12px}
 .exo .num,.qst .num{letter-spacing:0;text-transform:none;font-size:inherit}
 .parc .etiq,.theme .etiq,.intro .etiq,.niv .num,.bac-carte .num,.examen .num{color:var(--muted)}
-.parc.actif .etiq,.examen .num{color:var(--accent-fort)}
+.parc.actif .etiq,.examen .num{color:var(--accent-petit)}
 :root[data-theme="dark"] .parc.actif .etiq,:root[data-theme="dark"] .examen .num{color:var(--accent)}
 
 /* ── les titres en bleu nuit ; le corail reste aux actions et à l'identité ── */
@@ -101,7 +113,7 @@ h1,h2,h3,.card h2,.hero h2,.parc h3,.niv h3,.theme h3,.intro h2,.bloc h3,#titreQ
 .compteurs b,.compteurs div>b,.kpi .val{color:var(--ink)}
 header h1{color:var(--accent-fort)}
 :root[data-theme="dark"] header h1{color:var(--accent)}
-.parc.actif{border-color:var(--ardoise)}
+.parc.actif{border-color:var(--line)}
 .parc.actif h3,.niv:hover h3{color:var(--ink)}
 
 /* ── plus d'ornement sous les titres : un titre, un espace ── */
@@ -116,7 +128,7 @@ header{background:var(--panel);border-bottom:1px solid var(--line)}
 .niv:hover,.parc:hover,.theme:hover,.bac-carte:hover,.examen:hover{border-color:var(--ardoise);box-shadow:0 2px 10px rgba(0,57,92,.08)}
 :root[data-theme="dark"] .niv:hover,:root[data-theme="dark"] .parc:hover,:root[data-theme="dark"] .theme:hover,:root[data-theme="dark"] .bac-carte:hover,:root[data-theme="dark"] .examen:hover{border-color:var(--bleugris);box-shadow:none}
 button,.fiche,select,input[type=search],input[type=text],input[type=number]{font-family:var(--ui);border-radius:8px}
-button.primary,button.principal{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary,button.principal{background:var(--accent-plein);border-color:var(--accent-plein);color:var(--sur-accent);font-weight:600}
 button.primary:hover:not(:disabled),button.principal:hover:not(:disabled){background:var(--accent-fort);border-color:var(--accent-fort);color:#fff}
 button:hover:not(:disabled){border-color:var(--ardoise);color:var(--ink)}
 :root[data-theme="dark"] button:hover:not(:disabled){border-color:var(--bleugris)}
@@ -141,13 +153,22 @@ textarea:not(dialog textarea)::placeholder{color:#8FA3BA}
 :root[data-theme="dark"] .tbl,:root[data-theme="dark"] table.jeux td,:root[data-theme="dark"] table.res td,
 :root[data-theme="dark"] .notion,:root[data-theme="dark"] .intro .entite{background:var(--blanc)}
 :root[data-theme="dark"] img.logo-unilasalle{filter:brightness(0) invert(.9)}
-/* les logos du pied de page sont déjà en corail (7 novembre 2026) : aucun filtre */
+/* Validation d'un exercice (8 novembre 2026) : un bouton pour rendre, un bandeau pour le résultat */
+.bandeau-exo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px;line-height:1.4}
+.bandeau-exo[hidden]{display:none}
+.bandeau-exo.ok{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.bandeau-exo.ko{background:var(--ko-soft);color:var(--ink);border:1px solid var(--ko)}
+.bandeau-exo.info{background:var(--warn-soft);color:var(--ink);border:1px solid var(--line)}
+.bandeau-exo .detail{display:block;font-weight:400;font-size:13.5px}
+.bandeau-exo button{margin-left:auto}
+.pastille-valide{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600;letter-spacing:0;vertical-align:middle;background:var(--ok-soft);color:var(--ok)}
+/* les logos du pied de page sont en corail #EB4F54, celui des titres (8 novembre 2026) : aucun filtre */
 footer .logos img{filter:none}
 
 /* ── schémas SQL et R : les types de colonnes en texte secondaire, lisibles la nuit (7 novembre 2026) ── */
 .tbl li .type,.intro .entite li .type{color:var(--muted)}
 .tbl li,.intro .entite li{color:var(--ink)}
-.marque.pk{background:var(--accent);color:#fff}
+.marque.pk{background:var(--accent-plein);color:var(--sur-accent)}
 .marque.fk{background:var(--ardoise);color:#fff}
 .intro .cadre-mcd{background:var(--panel);border-color:var(--line)}
 
@@ -189,3 +210,253 @@ svg.ic{display:inline-block;vertical-align:-.15em;margin:0 .1em;width:1em;height
   #status #statusTxt{flex:1 1 60%;min-width:0}
   header button,header .fiche,header a.fiche{padding:7px 10px}
 }
+
+/* ── Révision de la charte du 8 novembre 2026 (prompt de la tâche Contenus) ── */
+/* liens : trait discret, de la couleur du lien à 35 %, plein au survol */
+p a,li a,td a,.statement a,.constraint a{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1.5px;text-underline-offset:.28em;transition:text-decoration-color .15s}
+p a:hover,li a:hover,td a:hover,.statement a:hover,.constraint a:hover{text-decoration-color:currentColor}
+/* éléments actifs : filet de 2 px en --filet-actif, texte bleu nuit en gras ; le corail plein ne sert plus de filet */
+.exo.on,.qst.on{background:transparent;box-shadow:inset 2px 0 0 var(--filet-actif);color:var(--ink);font-weight:600}
+.parc.actif{box-shadow:inset 2px 0 0 var(--filet-actif)}
+.intro .vues button[aria-pressed=true],.intro .onglets button[aria-pressed=true]{background:transparent;border-color:var(--line);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--filet-actif)}
+.tbl.actif{border-color:var(--filet-actif);box-shadow:none}
+g.lien.actif path{stroke:var(--filet-actif)} g.lien.actif circle.depart{fill:var(--filet-actif)} g.lien.actif circle.arrivee{stroke:var(--filet-actif)}
+/* icônes : couleur par sens */
+h1 svg.ic,h2 svg.ic,h3 svg.ic{color:var(--accent-texte)}
+:root[data-theme="dark"] h1 svg.ic,:root[data-theme="dark"] h2 svg.ic,:root[data-theme="dark"] h3 svg.ic{color:var(--accent-petit)}
+/* tableaux : cadre arrondi, en-tête en capitales sur --panel2, filets fins, sans zébrure */
+table.tests,table.jeux,table.res,.tbl>table{border:1px solid var(--line);border-collapse:separate;border-spacing:0;border-radius:var(--rayon);overflow:hidden;background:var(--panel)}
+table.tests th,table.jeux th,table.res th,.tbl>table th{background:var(--panel2);color:var(--muted);border-bottom:1px solid var(--line)}
+table.tests tr:not(:has(td))>th,table.jeux tr:not(:has(td))>th,table.res tr:not(:has(td))>th,.tbl>table tr:not(:has(td))>th{border-bottom:2px solid var(--accent-texte)}
+table.tests td,table.jeux td,table.res td,.tbl>table td{border-bottom:1px solid var(--line)}
+table.tests tr:last-child td,table.jeux tr:last-child td,table.res tr:last-child td,.tbl>table tr:last-child td{border-bottom:0}
+table.res tbody tr:hover td,.tbl>table tr:hover td{background:var(--panel2)}
+/* encarts : carte, filet gauche de 3 px, teinte à 6 %, ombre légère le jour */
+.constraint,.cadre-select,details.indice,details.solution{background:color-mix(in srgb,var(--encart,var(--warn)) 6%,var(--panel));border:1px solid var(--line);border-left:3px solid var(--encart,var(--warn));border-radius:var(--rayon);box-shadow:0 2px 10px rgba(0,57,92,.08)}
+details.solution{--encart:var(--ok)} .cadre-select{--encart:var(--muted)}
+:root[data-theme="dark"] .constraint,:root[data-theme="dark"] .cadre-select,:root[data-theme="dark"] details.indice,:root[data-theme="dark"] details.solution{box-shadow:none}
+
+/* ── Touches de corail, charte révisée du 8 novembre 2026 : identité et accents graphiques, jamais le texte courant ── */
+.hero h2:not(:has(svg.ic))::before,.intro h2:not(:has(svg.ic))::before{content:"";display:inline-block;width:4px;height:.8em;margin-right:10px;border-radius:2px;background:var(--accent-texte);vertical-align:-.04em}
+li::marker{color:var(--accent-texte)}
+blockquote{border-left:3px solid var(--accent-texte)}
+.constraint svg.ic,.sub-h svg.ic,details.indice summary svg.ic,details.solution summary svg.ic,footer h2 svg.ic{color:var(--accent-texte)}
+footer{border-top:3px solid var(--accent-texte)}
+.niv:hover,.parc:hover,.theme:hover,.bac-carte:hover,.examen:hover,
+:root[data-theme="dark"] .niv:hover,:root[data-theme="dark"] .parc:hover,:root[data-theme="dark"] .theme:hover,:root[data-theme="dark"] .bac-carte:hover,:root[data-theme="dark"] .examen:hover{border-color:var(--accent-texte)}
+input[type=checkbox]:checked,input[type=radio]:checked{accent-color:var(--accent-texte)}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent-texte) 40%,transparent);outline-offset:1px;border-color:var(--accent-texte)}
+
+/* ═══ Blocs colorés, charte de couleurs du 12 novembre appliquée le 22 novembre 2026 (décisions de Julien).
+   Mêmes associations que le portail de cours (publish.css) : fond plein, titre, texte, bande gauche de 12 px.
+     Indice (méthode)        : jour sarcelle et crème (texte brume, bande lilas) ; nuit brume et sarcelle (texte bleu nuit, bande rose)
+     Solution (exemple)      : brume et sarcelle, bande rose, jour et nuit
+     Entrée, sortie, contraintes (.constraint) : signal Information, lilas, bande sarcelle, texte bleu nuit
+     Cadre « sélection seulement » (.cadre-select) : signal Attention, crème, bande framboise
+     Bandeaux de résultat : réussite sarcelle et crème ; erreur signal Erreur, rose, bande brique ; information lilas.
+   Les cartes internes (notions, étiquettes, code) gardent leur fond de carte. Titres de bloc à 17 px en gras.
+   Retour arrière : supprimer ce bloc, ou recopier SkillQuest KB/_Archives/2026-11-22 - theme du Codex avant les blocs colorés/. ═══ */
+:root{
+  --cb-met-b:#327F89; --cb-met-t:#F6F0D0; --cb-met-x:#F5F7FA; --cb-met-f:#EBD5ED;
+  --cb-exe-b:#F5F7FA; --cb-exe-t:#327F89; --cb-exe-x:#00395C; --cb-exe-f:#FF98A1;
+  --cb-neu-b:#EBD5ED; --cb-neu-t:#00395C; --cb-neu-x:#00395C; --cb-neu-f:#327F89;
+  --cb-att-b:#F6F0D0; --cb-att-t:#00395C; --cb-att-x:#00395C; --cb-att-f:#B55163;
+  --cb-err-b:#FF98A1; --cb-err-t:#00395C; --cb-err-x:#00395C; --cb-err-f:#C24B4B;
+  --cb-ok-b:#327F89;  --cb-ok-t:#F6F0D0;  --cb-ok-x:#F5F7FA;  --cb-ok-f:#EBD5ED;
+}
+:root[data-theme="dark"]{
+  --cb-met-b:#F5F7FA; --cb-met-t:#327F89; --cb-met-x:#00395C; --cb-met-f:#FF98A1;
+}
+.constraint{--b:var(--cb-neu-b);--t:var(--cb-neu-t);--x:var(--cb-neu-x);--f:var(--cb-neu-f)}
+.cadre-select,.z-enonce .cadre-select{--b:var(--cb-att-b);--t:var(--cb-att-t);--x:var(--cb-att-x);--f:var(--cb-att-f)}
+details.indice{--b:var(--cb-met-b);--t:var(--cb-met-t);--x:var(--cb-met-x);--f:var(--cb-met-f)}
+details.solution{--b:var(--cb-exe-b);--t:var(--cb-exe-t);--x:var(--cb-exe-x);--f:var(--cb-exe-f)}
+.bandeau-exo.info{--b:var(--cb-neu-b);--t:var(--cb-neu-t);--x:var(--cb-neu-x);--f:var(--cb-neu-f)}
+.bandeau-exo.ko{--b:var(--cb-err-b);--t:var(--cb-err-t);--x:var(--cb-err-x);--f:var(--cb-err-f)}
+.bandeau-exo.ok{--b:var(--cb-ok-b);--t:var(--cb-ok-t);--x:var(--cb-ok-x);--f:var(--cb-ok-f)}
+.constraint,.cadre-select,.z-enonce .cadre-select,details.indice,details.solution,.bandeau-exo.info,.bandeau-exo.ko,.bandeau-exo.ok,
+:root[data-theme="dark"] .constraint,:root[data-theme="dark"] .cadre-select,:root[data-theme="dark"] details.indice,:root[data-theme="dark"] details.solution{
+  background:var(--b) !important;color:var(--x) !important;border:none !important;border-left:12px solid var(--f) !important;
+  border-radius:var(--rayon) !important;box-shadow:none !important}
+.constraint strong,.cadre-select strong,.bandeau-exo strong{color:inherit}
+.constraint code,.cadre-select code,details.indice>p code,.bandeau-exo code{background:none !important;border:0 !important;padding:0;color:inherit;font-weight:600}
+.constraint svg.ic,.cadre-select svg.ic,details.indice summary svg.ic,details.solution summary svg.ic{color:var(--t)}
+details.indice>summary,details.solution>summary{background:none !important;color:var(--t) !important;font-size:17px;font-weight:700;margin:0;padding:0;border-radius:0}
+details.solution.verrouille>summary{color:var(--t) !important;opacity:.85}
+details.indice .amorce,details.solution .rappel,details.solution .verrou{color:var(--x) !important}
+.constraint a,.cadre-select a,details.indice>p a,details.solution .rappel a,.bandeau-exo a{color:var(--x) !important;text-decoration:underline;text-decoration-color:currentColor}
+.bandeau-exo.ok,.bandeau-exo.ko,.bandeau-exo.info{font-weight:600}
+/* cartes internes d'un bloc (fiches de notion, étiquettes) : elles gardent le texte de la page */
+details.indice .notion,details.indice .notion p,details.indice .notion li{color:var(--ink) !important}
+.constraint{padding:10px 14px}
+/* 10 h 21, demande de Julien : les autres blocs du Codex.
+   Introductions de page (div.intro : débuter, prise en main, arène, ateliers R) : Objectif, crème et brique, bande sarcelle.
+   Verdicts des jeux d'essai (.verdict : Python, SQL, R) : réussite sarcelle et crème ; échec signal Erreur ; erreur d'exécution et réserve signal Attention. */
+:root{--cb-obj-b:#F6F0D0;--cb-obj-t:#C24B4B;--cb-obj-x:#00395C;--cb-obj-f:#327F89}
+div.intro{--b:var(--cb-obj-b);--t:var(--cb-obj-t);--x:var(--cb-obj-x);--f:var(--cb-obj-f)}
+.verdict.ok{--b:var(--cb-ok-b);--t:var(--cb-ok-t);--x:var(--cb-ok-x);--f:var(--cb-ok-f)}
+.verdict.ko{--b:var(--cb-err-b);--t:var(--cb-err-t);--x:var(--cb-err-x);--f:var(--cb-err-f)}
+.verdict.err,.verdict.att{--b:var(--cb-att-b);--t:var(--cb-att-t);--x:var(--cb-att-x);--f:var(--cb-att-f)}
+div.intro,.verdict.ok,.verdict.ko,.verdict.err,.verdict.att,
+:root[data-theme="dark"] div.intro{background:var(--b) !important;color:var(--x) !important;border:none !important;border-left:12px solid var(--f) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+div.intro strong,div.intro b,.verdict strong{color:inherit}
+div.intro code,.verdict code{background:none !important;border:0 !important;padding:0;color:inherit;font-weight:600}
+div.intro a{color:var(--cb-obj-f) !important;text-decoration:underline;text-decoration-color:currentColor}
+div.intro .etat{color:var(--x) !important}
+/* 10 h 24, second inventaire demandé par Julien.
+   Python : solution (details.sol) = Exemple ; indice (details.sol.indice) = Méthode, déjà couvert par details.indice ;
+   exemples commentés des énoncés (.statement .exemple) = Exemple. R : sortie attendue (.attendu) = Exemple.
+   Évaluation : zone d'aide (#evalAideZone) = Information. */
+details.sol:not(.indice),.statement .exemple,.attendu{--b:var(--cb-exe-b);--t:var(--cb-exe-t);--x:var(--cb-exe-x);--f:var(--cb-exe-f)}
+#evalAideZone.on{--b:var(--cb-neu-b);--t:var(--cb-neu-t);--x:var(--cb-neu-x);--f:var(--cb-neu-f)}
+details.sol:not(.indice),.statement .exemple,.attendu,#evalAideZone.on{background:var(--b) !important;color:var(--x) !important;border:none !important;border-left:12px solid var(--f) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+#evalAideZone.on{border-radius:0 !important}
+#evalAideZone.on h4{color:var(--t)}
+details.sol>summary{background:none !important;color:var(--t) !important;font-size:17px;font-weight:700;border:0 !important;padding:10px 14px !important}
+.statement .exemple code,.attendu code{background:none !important;border:0 !important;padding:0;color:inherit;font-weight:600}
+/* fiches de notion de l'indice Python : texte et liens de la couleur du bloc, syntaxe sur fond de console */
+details.sol.indice .notion{border-left-color:var(--f);background:none !important;color:var(--x) !important}
+details.sol.indice .notion .n-name,details.sol.indice .notion .n-ex,details.sol.indice .notion .n-note{color:var(--x) !important}
+details.sol.indice .notion .n-lien{color:var(--x) !important;border-bottom-color:currentColor !important}
+details.sol.indice .notion .n-syn{background:var(--term) !important;color:#EEF3F8 !important}
+details.sol .inner pre.code{background:var(--term);color:#EEF3F8}
+/* 10 h 26, page d'accueil, demande de Julien : le bandeau de présentation (.hero) prend l'association de l'objectif,
+   crème et bande sarcelle, de jour comme de nuit ; la note « Mode arène » prend le signal Information. */
+.hero,:root[data-theme="dark"] .hero{background:var(--cb-obj-b) !important;border:none !important;border-left:12px solid var(--cb-obj-f) !important;border-radius:var(--rayon) !important;box-shadow:none !important;
+  --ink:#00395C;--muted:#4D6386;--line:#E4DDB8;--link-txt:#327F89;color:#00395C}
+.hero h2{color:#00395C}
+.hero p.arene-accueil{background:var(--cb-neu-b);color:var(--cb-neu-x);border-left:12px solid var(--cb-neu-f);border-radius:var(--rayon);padding:10px 14px}
+.hero p.arene-accueil a{color:var(--cb-neu-x) !important;text-decoration:underline;text-decoration-color:currentColor}
+/* 10 h 29, retour de Julien : sur les accueils Python, SQL et R, le bloc d'introduction restait seul en couleur.
+   L'encadré « Première fois ? » prend l'association Méthode : sarcelle et crème le jour, brume et sarcelle la nuit. */
+.demarrage{--b:var(--cb-met-b);--t:var(--cb-met-t);--x:var(--cb-met-x);--f:var(--cb-met-f)}
+.demarrage,:root[data-theme="dark"] .demarrage{background:var(--b) !important;color:var(--x) !important;border:none !important;border-left:12px solid var(--f) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+.demarrage .demarre-tete,.demarrage .demarre-tete p,.demarrage .demarre-tete .num{color:var(--x) !important}
+.demarrage .demarre-tete h3,.demarrage svg.ic{color:var(--t) !important}
+.demarrage h3::before{content:none !important}
+/* 10 h 31, « appuie plus », demande de Julien : chaque langage reçoit une association de la charte, vignette de gauche
+   le jour, voisine de droite la nuit, sur les cartes de l'accueil (.rub) et les cartes de navigation des pages (.parc).
+     Python : jour lilas et framboise, bande brique ; nuit sarcelle et crème, bande lilas
+     SQL    : jour sarcelle et crème, bande lilas ;    nuit brume et sarcelle, bande rose
+     R      : jour nuit et crème, bande rose ;        nuit lilas et framboise, bande brique
+   Les cartes de chapitre et de niveau d'une page prennent la bande de 12 px de leur langage. */
+:root{
+  --lg-py-b:#EBD5ED;--lg-py-t:#B55163;--lg-py-x:#00395C;--lg-py-f:#C24B4B;
+  --lg-sql-b:#327F89;--lg-sql-t:#F6F0D0;--lg-sql-x:#F5F7FA;--lg-sql-f:#EBD5ED;
+  --lg-r-b:#00395C;--lg-r-t:#F6F0D0;--lg-r-x:#F5F7FA;--lg-r-f:#FF98A1;
+}
+:root[data-theme="dark"]{
+  --lg-py-b:#327F89;--lg-py-t:#F6F0D0;--lg-py-x:#F5F7FA;--lg-py-f:#EBD5ED;
+  --lg-sql-b:#F5F7FA;--lg-sql-t:#327F89;--lg-sql-x:#00395C;--lg-sql-f:#FF98A1;
+  --lg-r-b:#EBD5ED;--lg-r-t:#B55163;--lg-r-x:#00395C;--lg-r-f:#C24B4B;
+}
+:is(a.rub,a.parc)[href="python.html"]{--b:var(--lg-py-b);--t:var(--lg-py-t);--x:var(--lg-py-x);--f:var(--lg-py-f)}
+:is(a.rub,a.parc)[href="sql.html"]{--b:var(--lg-sql-b);--t:var(--lg-sql-t);--x:var(--lg-sql-x);--f:var(--lg-sql-f)}
+:is(a.rub,a.parc)[href="r.html"]{--b:var(--lg-r-b);--t:var(--lg-r-t);--x:var(--lg-r-x);--f:var(--lg-r-f)}
+:is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]),
+:root[data-theme="dark"] :is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]){
+  background:var(--b) !important;color:var(--x) !important;border:none !important;border-left:12px solid var(--f) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+:is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3){color:var(--t) !important}
+:is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume,.chiffres,.chiffres span){color:var(--x) !important}
+:is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]) .barre{background:color-mix(in srgb,var(--x) 25%,transparent) !important}
+:is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]) .barre i{background:var(--t) !important}
+:is(a.rub,a.parc):is([href="python.html"],[href="sql.html"],[href="r.html"]):hover{filter:brightness(1.04)}
+a.parc.actif .etiq{font-weight:700}
+/* 10 h 35, « blocs du bas », demande de Julien : les cartes de chapitre et de niveau prennent l'association complète
+   du langage de la page (fond, titre, texte, bande), comme la carte du langage en haut de page. */
+html:has(a.parc.actif[href="python.html"]){--lp-b:var(--lg-py-b);--lp-t:var(--lg-py-t);--lp-x:var(--lg-py-x);--lp-f:var(--lg-py-f)}
+html:has(a.parc.actif[href="sql.html"]){--lp-b:var(--lg-sql-b);--lp-t:var(--lg-sql-t);--lp-x:var(--lg-sql-x);--lp-f:var(--lg-sql-f)}
+html:has(a.parc.actif[href="r.html"]){--lp-b:var(--lg-r-b);--lp-t:var(--lg-r-t);--lp-x:var(--lg-r-x);--lp-f:var(--lg-r-f)}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv),
+:root[data-theme="dark"]:has(a.parc.actif) :is(.themes .theme,.niveaux .niv){
+  background:var(--lp-b) !important;color:var(--lp-x) !important;border:none !important;border-left:12px solid var(--lp-f) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv) h3{color:var(--lp-t) !important}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv) :is(.etiq,.num,p,.desc,.chiffres,.chiffres span){color:var(--lp-x) !important}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv) .barre{background:color-mix(in srgb,var(--lp-x) 25%,transparent) !important}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv) .barre i{background:var(--lp-t) !important}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv) .palier{background:color-mix(in srgb,var(--lp-x) 15%,transparent) !important;color:var(--lp-x) !important}
+html:has(a.parc.actif) :is(.themes .theme,.niveaux .niv):hover{filter:brightness(1.04)}
+/* 10 h 38, demandes de Julien.
+   1. La nuit, les cartes de navigation du haut des pages (.parc) restent foncées, comme la barre du haut du portail de cours :
+      fond de carte, texte de la page, seule la bande de 12 px garde la couleur du langage.
+   2. Couleurs marquées sur les blocs principaux, discrètes sur les blocs du bas (bac à sable, évaluation) :
+      fond de carte, bande de 12 px du langage de la page. */
+:root[data-theme="dark"] a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]){
+  background:var(--panel) !important;color:var(--ink) !important;border:1px solid var(--line) !important;border-left:12px solid var(--f) !important}
+:root[data-theme="dark"] a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3){color:var(--accent-texte) !important}
+:root[data-theme="dark"] a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume){color:var(--muted) !important}
+:root[data-theme="dark"] a.parc.actif .etiq{color:var(--accent-petit) !important}
+html:has(a.parc.actif) :is(.bac-carte,a.examen),
+:root[data-theme="dark"]:has(a.parc.actif) :is(.bac-carte,a.examen){
+  background:var(--panel) !important;border:1px solid var(--line) !important;border-left:12px solid var(--lp-f) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+/* 10 h 42, demande de Julien : l'encadré « Première fois ? » devient discret, comme le bac à sable et l'évaluation :
+   fond de carte, texte de la page, bande de 12 px du langage de la page. */
+html:has(a.parc.actif) .demarrage,
+:root[data-theme="dark"]:has(a.parc.actif) .demarrage{
+  background:var(--panel) !important;color:var(--ink) !important;border:1px solid var(--line) !important;border-left:12px solid var(--lp-f) !important}
+html:has(a.parc.actif) .demarrage .demarre-tete,html:has(a.parc.actif) .demarrage .demarre-tete p{color:var(--muted) !important}
+html:has(a.parc.actif) .demarrage .demarre-tete .num{color:var(--ok) !important}
+html:has(a.parc.actif) .demarrage .demarre-tete h3{color:var(--accent-texte) !important}
+/* 10 h 42, demande de Julien : de jour aussi, les cartes de navigation du haut restent foncées,
+   comme la barre du haut du portail de cours de jour : fond bleu nuit, titre crème, texte bleu gris, bande du langage. */
+:root:not([data-theme="dark"]) a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]){
+  background:#00395C !important;color:#A4B7CD !important;border:1px solid #00395C !important;border-left:12px solid var(--f) !important}
+:root:not([data-theme="dark"]) a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3){color:#F6F0D0 !important}
+:root:not([data-theme="dark"]) a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume){color:#A4B7CD !important}
+:root:not([data-theme="dark"]) a.parc.actif .etiq{color:#F6F0D0 !important}
+/* 10 h 43, demande de Julien : la mention du mode arène, dans le bloc principal, reste discrète :
+   texte du bloc, sans encadré, lien souligné à la couleur de la bande. */
+.hero p.arene-accueil,.hero .arene-accueil{background:none !important;border:0 !important;padding:0 !important;color:#00395C !important}
+.hero p.arene-accueil a,.hero a[href^="arene"]{color:#327F89 !important;text-decoration:underline;text-decoration-color:currentColor}
+/* 10 h 44, demande de Julien : de jour, le bandeau d'en-tête du Codex passe en foncé, comme la barre du haut du portail de cours :
+   fond bleu nuit, filet corail de 3 px, nom du site en corail, texte bleu gris ; les boutons prennent la palette de nuit. */
+:root:not([data-theme="dark"]) header{
+  --panel:#00395C;--panel2:#0F2D47;--ink:#F5F7FA;--muted:#A4B7CD;--line:#27496A;--link-txt:#F6F0D0;--link:#A4B7CD;
+  --accent-fort:#FF595D;--accent-petit:#F6F0D0;--code:#17395A;--texte:#F5F7FA;--doux:#A4B7CD;--bord:#27496A;--carte:#00395C;
+  background:#00395C !important;color:#F5F7FA;border-bottom:3px solid #FF595D !important}
+:root:not([data-theme="dark"]) header h1{color:#FF595D !important}
+:root:not([data-theme="dark"]) header .sub{color:#A4B7CD !important}
+:root:not([data-theme="dark"]) header :is(button,.fiche,a.fiche){background:#00395C;color:#F5F7FA;border-color:#27496A}
+:root:not([data-theme="dark"]) header :is(button,.fiche,a.fiche):hover{border-color:#A4B7CD}
+/* 10 h 45, précision de Julien : le « bloc langages » est la rangée de cartes Python, SQL, R en haut des pages (.parc).
+   Les trois cartes prennent la même association, « Nuit et crème » de la charte, de jour comme de nuit :
+   fond bleu nuit, titre crème, texte bleu gris, bande rose. La nuit, le bleu nuit les distingue du fond des autres cartes. */
+a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]),
+:root[data-theme="dark"] a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]),
+:root:not([data-theme="dark"]) a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]){
+  background:#00395C !important;color:#A4B7CD !important;border:1px solid #00395C !important;border-left:12px solid #FF98A1 !important;border-radius:var(--rayon) !important;box-shadow:none !important}
+a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3),
+:root[data-theme="dark"] a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3){color:#F6F0D0 !important}
+a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume),
+:root[data-theme="dark"] a.parc:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume){color:#A4B7CD !important}
+a.parc.actif .etiq,:root[data-theme="dark"] a.parc.actif .etiq{color:#FF98A1 !important}
+/* 10 h 48, précision de Julien : un type de bloc pour les langages, un autre pour les niveaux et chapitres, le même pour tous les langages.
+   Langages (rangée du haut .parc et cartes de l'accueil .rub) : « Nuit et crème », de jour comme de nuit, bande rose.
+   Niveaux (Python) et chapitres ou thèmes (SQL, R) : lilas et framboise, bande brique le jour ; sarcelle et crème, bande lilas la nuit. */
+html:has(a.parc.actif:is([href="python.html"],[href="sql.html"],[href="r.html"])){--lp-b:var(--lg-py-b);--lp-t:var(--lg-py-t);--lp-x:var(--lg-py-x);--lp-f:var(--lg-py-f)}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]),
+:root[data-theme="dark"] a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]){
+  background:#00395C !important;color:#A4B7CD !important;border:1px solid #00395C !important;border-left:12px solid #FF98A1 !important}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3){color:#F6F0D0 !important}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.chiffres,.chiffres span){color:#A4B7CD !important}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]) .barre{background:rgba(164,183,205,.3) !important}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]) .barre i{background:#FF98A1 !important}
+/* 10 h 49, retour de Julien : pas de bleu foncé sur bleu foncé. Le bleu nuit des cartes de langage touchait l'en-tête foncé
+   le jour et le fond de nuit la nuit. Les cartes de langage (.parc et .rub) prennent sarcelle et crème le jour (bande lilas),
+   brume et sarcelle la nuit (bande rose) ; mêmes couleurs pour les trois langages. */
+:root{--lc-b:#327F89;--lc-t:#F6F0D0;--lc-x:#F5F7FA;--lc-f:#EBD5ED;--lc-a:#F6F0D0}
+:root[data-theme="dark"]{--lc-b:#F5F7FA;--lc-t:#327F89;--lc-x:#00395C;--lc-f:#FF98A1;--lc-a:#327F89}
+:is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]),
+:root[data-theme="dark"] :is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]),
+:root:not([data-theme="dark"]) :is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]){
+  background:var(--lc-b) !important;color:var(--lc-x) !important;border:none !important;border-left:12px solid var(--lc-f) !important}
+:is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3),
+:root[data-theme="dark"] :is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3),
+:root:not([data-theme="dark"]) :is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(h2,h3){color:var(--lc-t) !important}
+:is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume,.chiffres,.chiffres span),
+:root[data-theme="dark"] :is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume,.chiffres,.chiffres span),
+:root:not([data-theme="dark"]) :is(a.parc,a.rub):is([href="python.html"],[href="sql.html"],[href="r.html"]) :is(.etiq,p,.volume,.chiffres,.chiffres span){color:var(--lc-x) !important}
+a.parc.actif .etiq,:root[data-theme="dark"] a.parc.actif .etiq,:root:not([data-theme="dark"]) a.parc.actif .etiq{color:var(--lc-a) !important}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]) .barre{background:color-mix(in srgb,var(--lc-x) 25%,transparent) !important}
+a.rub:is([href="python.html"],[href="sql.html"],[href="r.html"]) .barre i{background:var(--lc-t) !important}
+/* ═══ Fin des blocs colorés ═══ */

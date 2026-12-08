@@ -84,9 +84,10 @@ function dessiner() {
     document.getElementById('code' + i).value = TD.exercices[i].depart || '';
   });
   document.querySelectorAll('textarea.code-r').forEach(ta => ta.addEventListener('keydown', ev => {
-    if (ev.key === 'Tab' && !ev.shiftKey) {
+    if (ev.key === 'Tab') {   // bloc indenté ou désindenté de deux espaces, sans rien effacer (1er décembre 2026)
       ev.preventDefault();
-      if (!document.execCommand('insertText', false, '  ')) ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end');
+      if (window.indenterBloc) window.indenterBloc(ta, ev.shiftKey, '  ');
+      else if (!ev.shiftKey && !document.execCommand('insertText', false, '  ')) ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end');
     } else if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
       ev.preventDefault();
       executer(+ta.id.slice(4));

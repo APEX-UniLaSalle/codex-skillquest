@@ -39,6 +39,9 @@
     '⚑': T('<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>'),
     '☾': T('<path d="M21 13A8 8 0 0 1 11 3a8 8 0 1 0 10 10z"/>'),
   };
+  // couleur par sens, charte révisée du 8 novembre 2026 : réussite, erreur, médailles
+  const SENS = { '✅': 'ic-ok', '✔': 'ic-ok', '❌': 'ic-ko', '⚠': 'ic-ko', '🥇': 'ic-or', '🥈': 'ic-argent', '🥉': 'ic-bronze' };
+  for (const [k, c] of Object.entries(SENS)) I[k] = I[k].replace('class="ic"', `class="ic ${c}"`);
   const MOTIF = '(' + Object.keys(I).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\uFE0F?';
   const RE = new RegExp(MOTIF, 'g'), TEST = new RegExp(MOTIF);
   const SAUT = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE', 'INPUT', 'OPTION']);
@@ -55,7 +58,8 @@
     }
   }
   const style = document.createElement('style');
-  style.textContent = 'svg.ic{display:inline-block;vertical-align:-.15em;margin:0 .1em;flex:none}';
+  style.textContent = 'svg.ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;margin:0 .1em;flex:none}'
+    + '.ic-ok{color:var(--ok)}.ic-ko{color:var(--ko)}.ic-or{color:var(--medaille-or)}.ic-argent{color:var(--medaille-argent)}.ic-bronze{color:var(--medaille-bronze)}';
   document.head.appendChild(style);
   const demarrer = () => {
     traiter(document.body);

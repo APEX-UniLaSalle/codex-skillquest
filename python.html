@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="saisie-python.js"></script>
 
 <style>
   :root{
@@ -490,7 +491,7 @@
         <strong>Conception</strong><br>
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
-        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · 0b329cf</span>
+        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · cf25543</span>
       </div>
     </div>
   </div>
@@ -801,17 +802,6 @@ function afficherAccueil() {
         <p>L'examen ne se passe pas comme le Codex : les données arrivent en
            <b>paramètres</b> et le résultat se rend avec <b>return</b>, non avec
            <code>print()</code>. Six exercices pour prendre le pli, exécutables ici même.</p>
-      </div>
-      <div class="examen-fleche">→</div>
-    </a>
-
-    <a class="examen" href="#" id="versEvaluation">
-      <div class="examen-txt">
-        <div class="num">Évaluation</div>
-        <h3>Passer une épreuve de Programmation I à IV</h3>
-        <p>Exercices tirés au hasard dans le niveau, chrono, code joué par le serveur.
-           <b>Examen</b>, avec le compte UniLaSalle, en plein écran ; ou <b>examen blanc</b>,
-           la même épreuve pour s'entraîner.</p>
       </div>
       <div class="examen-fleche">→</div>
     </a>
@@ -1163,7 +1153,7 @@ function ouvrirBac() {
     S.cm = CodeMirror.fromTextArea(ta, {
       mode: 'python', lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false, smartIndent: true,
       viewportMargin: Infinity,
-      extraKeys: { Tab: cm => cm.execCommand('insertSoftTab'), 'Ctrl-Enter': lancer, 'Cmd-Enter': lancer },
+      extraKeys: { Tab: cm => cm.execCommand(cm.somethingSelected() ? 'indentMore' : 'insertSoftTab'), 'Shift-Tab': 'indentLess', 'Ctrl-Enter': lancer, 'Cmd-Enter': lancer },
     });
     S.cm.setCursor(S.cm.lineCount(), 0);
     clicSousLeTexte(S.cm);
@@ -1282,7 +1272,9 @@ function openExo(id) {
       mode: 'python', lineNumbers: true, indentUnit: 4, tabSize: 4,
       indentWithTabs: false, smartIndent: true, viewportMargin: Infinity,
       extraKeys: {
-        Tab: cm => cm.execCommand('insertSoftTab'),
+        // Tab sur une sélection indente les lignes au lieu de les remplacer (1er décembre 2026)
+        Tab: cm => cm.execCommand(cm.somethingSelected() ? 'indentMore' : 'insertSoftTab'),
+        'Shift-Tab': 'indentLess',
         'Ctrl-Enter': () => runTests(),
         'Cmd-Enter': () => runTests(),
       },
@@ -1311,7 +1303,11 @@ function openExo(id) {
     }
   };
   ta.addEventListener('keydown', ev => {
-    if (ev.key === 'Tab') { ev.preventDefault(); saisir('    '); return; }
+    if (ev.key === 'Tab') {   // bloc de lignes indenté ou désindenté, sans rien effacer (saisie-python.js)
+      ev.preventDefault();
+      if (window.indenterBloc) window.indenterBloc(ta, ev.shiftKey); else if (!ev.shiftKey) saisir('    ');
+      return;
+    }
     if (ev.key === 'Enter' && !ev.ctrlKey && !ev.metaKey) {   // ré-indentation automatique
       const line = ta.value.slice(0, ta.selectionStart).split('\n').pop();
       const ind = (line.match(/^\s*/) || [''])[0] + (line.trim().endsWith(':') ? '    ' : '');
