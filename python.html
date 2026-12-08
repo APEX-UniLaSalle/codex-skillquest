@@ -490,7 +490,7 @@
         <strong>Conception</strong><br>
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
-        <span id="tampon" style="opacity:.65">Version du 7 novembre 2026 · 5ce3387</span>
+        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · 0b329cf</span>
       </div>
     </div>
   </div>
@@ -794,6 +794,16 @@ function afficherAccueil() {
       }).join('')}
     </div>
 
+    <a class="examen" href="coderpad.html">
+      <div class="examen-txt">
+        <div class="num">Avant l'examen</div>
+        <h3>Préparation au test CoderPad</h3>
+        <p>L'examen ne se passe pas comme le Codex : les données arrivent en
+           <b>paramètres</b> et le résultat se rend avec <b>return</b>, non avec
+           <code>print()</code>. Six exercices pour prendre le pli, exécutables ici même.</p>
+      </div>
+      <div class="examen-fleche">→</div>
+    </a>
 
     <a class="examen" href="#" id="versEvaluation">
       <div class="examen-txt">
@@ -1200,8 +1210,8 @@ function openExo(id) {
       <div class="ligne-signaler">
         <button class="signaler" type="button" id="signalerExo">&#9873; Signaler un problème d'énoncé</button>
       </div>
-      ${e.entree ? `<div class="sub-h">♨ Entrée</div><div class="constraint">${esc(e.entree)}</div>` : ''}
-      ${e.sortie ? `<div class="sub-h">♨ Sortie</div><div class="constraint">${esc(e.sortie)}</div>` : ''}
+      ${e.entree ? `<div class="sub-h">♨ Entrée</div><div class="constraint">${e.entree}</div>` : ''}
+      ${e.sortie ? `<div class="sub-h">♨ Sortie</div><div class="constraint">${e.sortie}</div>` : ''}
       ${e.contraintes ? `<div class="sub-h">📋 Contraintes</div><div class="constraint">${e.contraintes}</div>` : ''}
       <div id="aide">${aideAvant(e)}</div>
     </div>

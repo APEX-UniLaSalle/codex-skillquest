@@ -15,7 +15,7 @@
    sql/construire_banque_sql.py : ce qui est contrôlé à la fabrication doit
    s'exécuter ici à l'identique.
    La division suit MySQL depuis le 28 octobre 2026, à la demande de Vincent
-   Tellier : 10 / 4 vaut 2.5, comme sur CoderPad. SQLite divisait deux entiers
+   Tellier : 10 / 4 vaut 2.5, comme sous MySQL. SQLite divisait deux entiers
    en entier, y compris les colonnes DECIMAL à valeur ronde (45.00 / 4 donnait
    11) ; adapterMySQL() réécrit chaque « / » en « * 1.0 / ». */
 
@@ -343,5 +343,28 @@ function adapterMySQL(req) {
   // s'applique à tout l'opérande de gauche : a + b / c → a + b * 1.0 / c.
   // Les commentaires sont laissés tels quels. Décision du 28 octobre 2026.
   s = s.replace(/--[^\n]*|\/\*[\s\S]*?\*\/|\//g, m => m === '/' ? ' * 1.0 /' : m);
-  return s.replace(/\u0001(\d+)\u0002/g, (m, i) => lits[+i]);
+  // Dates comparées : MySQL convertit la chaîne en date quand elle est comparée
+  // à une colonne de date ; SQLite compare deux textes, caractère par caractère,
+  // et '2025-03-15 6:00' y dépasse '2025-03-15 23:00:00'. Les littéraux de date
+  // placés après ou avant un comparateur, dans un BETWEEN ou dans un IN (…)
+  // sont donc complétés : zéros de tête, secondes, espace au lieu de « T ».
+  // Signalement de l'exercice 313, décision de Julien du 2 décembre 2026.
+  const CMP = '(?:<=>|<>|!=|<=|>=|=|<|>)';
+  const aDater = new Set();
+  for (const motif of [`${CMP}\\s*${LIT}`, `${LIT}\\s*${CMP}`, `\\bBETWEEN\\s+${LIT}`,
+                       `\\bBETWEEN\\s+${OPE}\\s+AND\\s+${LIT}`, `\\bIN\\s*\\([^()]*\\)`])
+    for (const m of s.matchAll(new RegExp(motif, 'gi')))
+      for (const n of m[0].matchAll(/\u0001(\d+)\u0002/g)) aDater.add(+n[1]);
+  return s.replace(/\u0001(\d+)\u0002/g, (m, i) => aDater.has(+i) ? dateMySQL(lits[+i]) : lits[+i]);
+}
+
+/* Un littéral de date au format complet de MySQL : '2025-3-5 6:00' devient
+   '2025-03-05 06:00:00'. Tout autre littéral est rendu tel quel. */
+const DATE_LITTERALE = /^'(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2})(\.\d+)?)?)?'$/;
+function dateMySQL(lit) {
+  const m = DATE_LITTERALE.exec(lit);
+  if (!m) return lit;
+  const z = n => String(+n).padStart(2, '0');
+  const d = `${m[1]}-${z(m[2])}-${z(m[3])}`;
+  return m[4] === undefined ? `'${d}'` : `'${d} ${z(m[4])}:${z(m[5])}:${z(m[6] || 0)}${m[7] || ''}'`;
 }
