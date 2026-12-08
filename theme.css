@@ -279,4 +279,8 @@ div.intro{--sqh-barre:var(--sqh-b1);--sqh-fond:var(--sqh-f1)}
 :is(div.intro,.cadre-select,.verdict,.bandeau-exo,details.indice,details.solution,details.sol,.statement .exemple,.attendu,.demarrage,.constraint,#evalAideZone.on) svg.ic{color:var(--sqh-titre) !important}
 :is(div.intro,.cadre-select,.verdict,.bandeau-exo,details.indice,details.solution,details.sol,.statement .exemple,.attendu,.demarrage,.constraint,#evalAideZone.on) a{color:var(--sqh-lien) !important}
 :is(div.intro,.cadre-select,.verdict,.bandeau-exo,details.indice,details.solution,details.sol,.statement .exemple,.attendu,.demarrage,.constraint,#evalAideZone.on) :not(pre)>code{background:var(--sqh-code)}
+/* 8 décembre 2026, demande de Julien : les niveaux se distinguent dans un exercice comme sur les pages de cours.
+   Entrée et sortie de l'énoncé = À connaître ; contraintes = Complément ; indice et solution = Pratique, titre sans fond propre. */
+.constraint.donnee{--sqh-barre:var(--sqh-b1);--sqh-fond:var(--sqh-f1)}
+:is(details.indice,details.solution,details.sol)>summary{background:transparent !important}
 /* ═══ Fin des blocs hiérarchisés ═══ */

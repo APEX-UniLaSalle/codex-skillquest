@@ -491,7 +491,7 @@
         <strong>Conception</strong><br>
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
-        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · 12cc876</span>
+        <span id="tampon" style="opacity:.65">Version du 8 décembre 2026 · 358a299</span>
       </div>
     </div>
   </div>
@@ -1200,8 +1200,8 @@ function openExo(id) {
       <div class="ligne-signaler">
         <button class="signaler" type="button" id="signalerExo">&#9873; Signaler un problème d'énoncé</button>
       </div>
-      ${e.entree ? `<div class="sub-h">♨ Entrée</div><div class="constraint">${e.entree}</div>` : ''}
-      ${e.sortie ? `<div class="sub-h">♨ Sortie</div><div class="constraint">${e.sortie}</div>` : ''}
+      ${e.entree ? `<div class="sub-h">♨ Entrée</div><div class="constraint donnee">${e.entree}</div>` : ''}
+      ${e.sortie ? `<div class="sub-h">♨ Sortie</div><div class="constraint donnee">${e.sortie}</div>` : ''}
       ${e.contraintes ? `<div class="sub-h">📋 Contraintes</div><div class="constraint">${e.contraintes}</div>` : ''}
       <div id="aide">${aideAvant(e)}</div>
     </div>
