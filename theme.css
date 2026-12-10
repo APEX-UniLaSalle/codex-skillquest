@@ -292,3 +292,13 @@ div.colonnes>div.bloc{--sqh-barre:var(--sqh-b3);--sqh-fond:var(--sqh-f3)}
 :is(div.hero,a.examen:not(.carte),a.carte.examen[href="coderpad.html"],div.colonnes>div.bloc){background:var(--sqh-fond) !important;color:var(--sqh-texte);
   border:0 !important;border-left:6px solid var(--sqh-barre) !important;border-radius:var(--rayon) !important;box-shadow:none !important}
 /* ═══ Fin des blocs hiérarchisés ═══ */
+
+/* Logo du Codex dans la barre de navigation (10 décembre 2026). C nuit sur fond clair,
+   C corail sur fond sombre, où le bleu nuit ne contraste pas. Lien vers l'accueil. */
+a.logo-codex{display:flex;align-items:center;flex:0 0 auto;line-height:0;text-decoration:none}
+img.logo-codex{display:block;width:40px;height:40px;flex:0 0 auto}
+#marque img.logo-codex{align-self:center}
+header > a.logo-codex{display:inline-flex;vertical-align:middle;margin:0 14px 6px 0}   /* en-têtes en bloc : logo sur la ligne des liens de retour */
+:root[data-theme="dark"] img.logo-jour,:root:not([data-theme="dark"]) img.logo-nuit{display:none}
+.c-ligne img.logo-codex{width:30px;height:30px}
+@media(max-width:600px){img.logo-codex{width:32px;height:32px}.c-ligne img.logo-codex{width:26px;height:26px}}
