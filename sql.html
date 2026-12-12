@@ -834,7 +834,7 @@ FROM CONCERT;</textarea>
         <strong>Conception</strong><br>
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
-        <span id="tampon" style="opacity:.65">Version du 10 décembre 2026 · c8ab02e</span>
+        <span id="tampon" style="opacity:.65">Version du 12 décembre 2026 · e0bf854</span>
       </div>
     </div>
   </div>
@@ -2486,12 +2486,11 @@ Session.init({
     return { ok, total: bases.length, source: req, suspect };
   },
   pret: () => bases.length > 0,
-  competence: () => Q ? ({ 1: 'SQL II', 2: 'SQL II', 3: 'SQL III', 4: 'SQL IV' })[Q.niveau] || 'SQL' : 'SQL',
-  // les niveaux et leurs questions, pour la création d'arène (7 novembre 2026)
+  // les niveaux et leurs questions : le lanceur d'une arène choisit le niveau de chaque manche (12 décembre 2026)
   catalogue: async () => {
     await attendreBanque();
     return [1, 2, 3, 4].map(n => ({ cle: n, niveau: n, libelle: nomNiveau(n), exercices: BANQUE.filter(q => q.niveau === n).map(q =>
-      ({ exo: q.id, titre: q.titre, theme: (BASES[q.base] || {}).nom || q.base, duree: minutesNombre(q.duree) || 10, points: q.points || 0 })) }));
+      ({ exo: q.id, titre: q.titre, theme: (BASES[q.base] || {}).nom || q.base, duree: minutesNombre(q.duree) || 10, points: q.points || 0, notions: q.notions_cles || [] })) }));
   },
   // le verrou tombe : la solution s'ouvre comme après un « Tout tester »
   deverrouiller: () => { deverrouillerSolution(); majBoutonArene(); },

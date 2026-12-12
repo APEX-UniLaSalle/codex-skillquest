@@ -812,7 +812,7 @@ pre.apercu{margin:6px 0 0;padding:8px 10px;background:var(--panel2);border:1px s
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
         <span style="color:var(--muted)">R exécuté par WebR (r-wasm.org)</span><br>
-        <span id="tampon" style="opacity:.65">Version du 10 décembre 2026 · c8ab02e</span>
+        <span id="tampon" style="opacity:.65">Version du 12 décembre 2026 · e0bf854</span>
       </div>
     </div>
   </div>
@@ -1553,13 +1553,12 @@ Session.init({
     } catch (e) { return { ok: 0, total: 1, source: code }; }
   },
   pret: () => pret,
-  competence: () => 'R I',
-  // les chapitres et leurs questions, pour la création d'arène (7 novembre 2026) ; le niveau d'arène reste « r »
+  // les chapitres et leurs questions : R n'a qu'un niveau, le lanceur d'une arène choisit le chapitre de chaque manche (12 décembre 2026) ; le niveau d'arène reste « r »
   catalogue: async () => {
     await attendreBanque();
-    const vers = q => ({ exo: q.id, titre: q.titre, theme: (CHAPITRES[q.chapitre] || {}).nom || q.chapitre, duree: minutesNombre(q.duree) || 5, points: q.points || 0 });
+    const vers = q => ({ exo: q.id, titre: q.titre, theme: (CHAPITRES[q.chapitre] || {}).nom || q.chapitre, duree: minutesNombre(q.duree) || 5, points: q.points || 0, notions: q.tags || [] });
     const tous = BANQUE.filter(q => !q.bac);
-    return [{ cle: 'tous', niveau: 'r', libelle: 'Tous les chapitres', exercices: tous.map(vers) },
+    return [{ cle: 'tous', niveau: 'r', tous: true, libelle: 'Tous les chapitres', exercices: tous.map(vers) },
       ...Object.entries(CHAPITRES).filter(([c]) => tous.some(q => q.chapitre === c)).map(([c, ch]) =>
         ({ cle: c, niveau: 'r', libelle: ch.nom || c, exercices: tous.filter(q => q.chapitre === c).map(vers) }))];
   },

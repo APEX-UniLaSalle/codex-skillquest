@@ -154,123 +154,23 @@ résultats en tableau, 500 lignes au plus ; la règle du Codex tient, sélection
 
 ## Mode arène
 
-Page publique : `arene.html`, liée depuis l'accueil, l'accueil de chaque langage et la
-fenêtre « Lancer » ou « Rejoindre ». Elle se tient à jour avec cette section.
+Page publique : `arene.html`, liée depuis l'accueil, l'accueil SQL et l'accueil R. Code : `session.js` dans les pages, `netlify/functions/session.mjs` sur `/api/session`. Même contrat que la version du serveur UniLaSalle (`serveur/api/codex/arene.py` du dépôt `unilasalle-fr/codex-skillquest`), sans compte : un pseudo suffit.
 
-Une arène appartient à sa page. Qui la rejoint depuis une autre page, par le code ou par
-un rechargement, y est conduit ; ce changement de page n'est pas compté comme une sortie
-du plein écran.
+Arène simplifiée, demande de Julien du 12 décembre 2026 : un seul mode, l'entraînement. Le mode évaluation est retiré, avec le plein écran, les sorties comptées, l'adresse, la note, la médaille, le classement cumulé et le fichier d'import pour l'application.
 
-Pages Python, R et SQL. Une arène : un groupe fait le même exercice, avec
-un chrono commun, un classement et la remise des solutions au lanceur. Elle reste ouverte
-pour enchaîner des manches sur d'autres exercices.
+Une arène : un groupe fait le même exercice, avec un chrono commun et un classement. Elle appartient à sa page, Python, SQL ou R ; qui la rejoint depuis une autre page y est conduit. L'ouverture est libre, sans mot de passe : une arène coûte moins d'un crédit Netlify sur les 3 000 du mois, décision du 28 septembre 2026.
 
-Deux entrées. « ⚔️ Lancer une arène », sur l'exercice ouvert, choisi dans la liste ou tiré
-au hasard avec les filtres : pseudo, adresse facultative, durée préremplie avec
-la durée conseillée de l'exercice (5, 10, 15 ou 20 minutes selon le niveau), deux options
-cochées par défaut, participer soi-même et garder l'accès aux indices et aux solutions, et
-le mode. « ⚔️ Rejoindre une arène », dans l'en-tête : code de six caractères, pseudo, et
-adresse `@etu.unilasalle.fr`, exigée en évaluation, facultative sinon. Le pseudo s'affiche
-au classement ; l'adresse n'est vue que du lanceur. Si l'arène est en évaluation, le
-participant choisit de la passer en évaluation ou hors évaluation, sans plein écran ni
-note, avec indices et solution après sa soumission. Le choix est définitif.
+Lancer. « ⚔️ Arène », dans l'en-tête, puis « Créer une arène », ou `python.html?arene=creer` (de même `sql.html`, `r.html`). Le lanceur choisit le niveau : Programmation I à IV en Python, les quatre niveaux de SQL, un chapitre ou tous les chapitres en R, qui n'a qu'un niveau. Un exercice du niveau est tiré au hasard. Durée préremplie avec la durée la plus fréquente du niveau. Deux cases cochées par défaut : participer soi-même, garder l'accès aux indices et aux solutions.
 
-L'ouverture est libre, sans mot de passe : une arène coûte moins d'un crédit Netlify sur
-les 3 000 du mois, décision du 28 septembre 2026.
+Rejoindre. Code de six caractères et pseudo. Le niveau de la manche est montré à tous, avant le départ comme pendant la manche ; l'exercice, au départ seulement.
 
-Deux modes. **Évaluation** : plein écran demandé à ceux qui rejoignent ; chaque sortie du
-plein écran ou de l'onglet est comptée et montrée au lanceur, et la soumission de la manche
-n'est pas comptée, sauf si le lanceur accorde les points, depuis « Solutions » ou le podium ; après
-sa soumission, le participant ne revoit plus son code, il suit le chrono et le classement
-sur un écran d'attente ; à la fin, score sur 20 et médaille, cumulés sur les manches.
-**Entraînement** : ni plein écran ni score ; après sa soumission, le participant retrouve
-les indices, la solution et la liste, et voit les solutions des autres.
+Une manche. Compte à rebours de dix secondes, même exercice ouvert partout à partir de son amorce, chrono commun ; pause, reprise, prolongation d'une ou deux minutes. Pendant la manche, ceux qui ont rejoint n'ont ni indice, ni solution, ni liste. Chacun soumet une fois ; après sa soumission, il retrouve indices et solution, et voit les solutions des autres. Le code non soumis est remis de lui-même à la fin du temps, sans réussite ; une prolongation rouvre la soumission.
 
-Dans les deux modes, pendant la manche, ceux qui ont rejoint n'ont ni indice ni solution,
-la liste des exercices et les filtres disparaissent, le lien vers l'accueil ne répond plus.
-Avant le départ, l'exercice n'est connu que du lanceur. Le lanceur qui a gardé l'accès voit
-tout.
+Fin de manche. Le lanceur voit le podium en grand : tests réussis, puis temps. Sous le podium, le niveau de la manche suivante, le courant présélectionné, et la durée ; « ⚔️ Manche suivante » tire un exercice de ce niveau. « ⚔️ Nouvelle manche », dans la barre, propose le même choix. Le tirage écarte les exercices déjà joués ; la fonction refuse aussi un exercice déjà joué. Le participant voit un bilan personnel. « 📋 Solutions » : code de chacun, Invalider (la soumission sort du classement), Exclure, manches précédentes, exports Markdown et JSON. Le lanceur qui quitte perd sa clé, donc les solutions et les exports.
 
-Le lanceur obtient le code, affiché en grand pour le vidéoprojecteur avec la liste de ceux
-qui ont rejoint, et démarre quand il veut : compte à rebours de dix secondes, même exercice
-ouvert sur tous les postes, à partir de son amorce, chrono commun. En cours de manche, il
-peut mettre le chrono en pause, le reprendre, le prolonger d'une ou deux minutes. Les pauses
-ne comptent pas dans les temps.
+Une notion nouvelle au plus d'un exercice à l'autre, demande de Julien du 12 décembre 2026. Notions d'un exercice : tags en Python et en R, `notions_cles` en SQL. Notions vues : celles des niveaux précédents (chapitres précédents en R, aucun pour « Tous les chapitres ») et celles des manches jouées. Le tirage ne garde que les exercices qui apportent au plus une notion hors de celles-là ; au premier niveau, la manche 1 porte donc sur un exercice d'une seule notion. Un niveau sans exercice adapté reste choisissable : l'exercice le plus proche est tiré et le lanceur est averti. Règle tenue par la page seule.
 
-Chaque participant soumet sa solution une fois : les tests sont joués une dernière fois, le
-code part au serveur, c'est définitif. Réussi si tous les tests passent. « Tout tester »
-reste un contrôle libre. Le code de ceux qui n'ont pas soumis est remis de lui-même à la fin
-du temps, si leur page est ouverte, pour le lanceur seulement : ne pas soumettre vaut 0 à
-la note et aucune réussite, décision du 2 octobre 2026. La remise attend quatre secondes,
-le temps d'une prolongation ou d'une pause décidée au dernier moment ; une prolongation
-rouvre la soumission de ceux qui avaient déjà remis d'eux-mêmes. Une soumission attend que
-le moteur soit chargé. « Quitter l'arène » retire de la liste ; la soumission, les sorties, la place dans les
-scores et dans le fichier d'import restent. Une personne se reconnaît à son adresse :
-revenir, sous le même pseudo ou un autre, reprend son état ; un pseudo parti ne se reprend
-qu'avec la même adresse. Sans adresse, en entraînement, c'est le pseudo qui fait foi. Le
-lanceur peut exclure un participant depuis « Solutions » : son pseudo et son adresse ne
-reviennent plus. On peut rejoindre à tout moment, entre deux manches compris ; qui arrive
-en cours de manche part de l'amorce. Pour le lanceur, quitter perd la clé, donc les
-solutions et les exports : la confirmation le dit, exporter d'abord.
-
-En évaluation, au fil des manches : le lanceur lit dans la barre le temps d'exercices cumulé
-et ce qu'il manque pour une validation ; les participants en évaluation voient le classement
-cumulé de l'arène, note et médaille de chacun, dans la barre, sur l'écran d'attente et au
-bilan.
-
-À la fin : le lanceur voit le podium en grand, classé par taux de tests réussis puis par
-temps, ceux qui n'ont rien remis en dernier, avec score et médaille en évaluation ; chaque
-participant voit un bilan personnel. Puis le lanceur ouvre un autre exercice et clique
-« ⚔️ Relancer l'arène sur cet exercice » : manche suivante, même code, mêmes participants.
-
-Score en évaluation, règle du 28 septembre 2026 : tous les exercices de l'arène sont du
-même niveau, I à IV en Python, 1 à 3 en SQL, un seul en R, le serveur refuse une relance
-sur un autre niveau ; la note sur 20 est
-la moyenne, sur les manches closes, du pourcentage de tests passés, une soumission absente,
-automatique ou non comptée valant 0 ; la manche en cours n'entre dans la moyenne d'un
-participant qu'une fois qu'il a soumis ; les prolongations comptent dans le temps
-d'exercices ; la médaille suit les seuils du socle pour un savoir-faire, Bronze
-10, Argent 15, Or 20, et n'est donnée qu'au bout d'une heure d'exercices cumulée sur
-l'arène ; avant, le podium, le bilan et l'export disent combien de minutes manquent pour
-valider la compétence.
-
-Quand l'arène d'évaluation a atteint l'heure d'exercices, le podium et « Solutions »
-proposent « ⤓ Fichier pour l'application » : un classeur `xp_Codex_CODE_date.xlsx`, feuille
-« Résultats », colonnes Mail, Compétence, xp, Date, Heure, Note, calqué sur l'export
-`xp_SkillQuest` du 29 septembre 2026 ; une ligne par participant en évaluation, xp à Or,
-Argent, Bronze ou vide, Date et Heure du premier départ. Le nom de la compétence est
-proposé d'après la page et le niveau, Programmation I à IV, SQL I à III, R I, et se corrige
-avant l'écriture : il doit être celui de l'application. Les participants sans adresse sont
-nommés et absents du fichier.
-
-« 📋 Solutions » montre au lanceur le code soumis par chacun dans la manche en cours,
-avec son adresse, et
-deux exports, toutes manches confondues : un Markdown lisible, scores puis tableau par
-manche puis le code de chacun ; un JSON brut. À faire avant 24 heures, après quoi l'arène
-s'efface, avec les pseudos, les adresses et les codes.
-
-Ce que tient le serveur, `netlify/functions/session.mjs` sur `/api/session`, avec Netlify
-Blobs : l'exercice, la durée, le mode, l'heure de départ, les pauses, les pseudos et
-adresses, les sorties, les soumissions. Le temps est mesuré sur l'horloge du serveur à la réception de
-la soumission. Aucun compte.
-
-Ce qu'il ne garantit pas : les tests sont joués par le navigateur, le serveur ne les
-rejoue pas ; un participant qui trafique la page peut déclarer ce qu'il veut ; le plein
-écran ne peut être ni imposé ni retenu par le navigateur. Cela vaut pour l'entraînement,
-pas pour une évaluation certificative, qui reste sur SEB.
-
-Le rechargement de la page reprend l'arène en cours (`sessionStorage`), avec le dernier
-code testé ou exécuté sur les trois pages ; en évaluation, il compte comme une sortie du
-plein écran. Fermer l'onglet l'oublie. En `file://`, les boutons n'apparaissent pas.
-
-Chaque page fournit à `session.js` ses accroches, `Session.init({page, courant,
-ouvrir, tester, pret, competence, deverrouiller})`, un bouton `Session.lancer()` ou
-`Session.relancer()` sur l'exercice ouvert, et marque `arene-cache` ce que le verrou doit
-masquer, `arene-fige` ce qu'il doit figer ; Python retire en plus indices et solution du
-rendu quand `Session.verrouille()` est vrai, SQL et R les laissent masqués dans la page.
-`tester()` joue tous les tests sur la réponse en cours et rend `{ok, total, source}` : en
-Python et SQL, les jeux d'essai ; en R, la réponse unique, un test réussi ou non. La page R
-est produite par `r/construire_page_r.py` : c'est lui qui porte ces accroches.
+Ce que la fonction garde, 24 heures, dans Netlify Blobs : niveau, libellé, exercice et durée de chaque manche, pseudos, codes soumis. Les tests sont joués par le navigateur ; la fonction mesure le temps.
 
 ## Cache hors ligne (service worker)
 

@@ -495,7 +495,7 @@
         <strong>Conception</strong><br>
         Julien Duquennoy<br>
         APEX — UniLaSalle Beauvais, 2026<br>
-        <span id="tampon" style="opacity:.65">Version du 10 décembre 2026 · c8ab02e</span>
+        <span id="tampon" style="opacity:.65">Version du 12 décembre 2026 · e0bf854</span>
       </div>
     </div>
   </div>
@@ -1642,16 +1642,15 @@ Session.init({
     }
   },
   pret: () => S.ready,
-  competence: () => { const n = S.niveaux.find(x => x.slug === S.slug); return n ? n.libelle : 'Programmation'; },
-  // les niveaux et leurs exercices, pour la création d'arène (7 novembre 2026)
+  // les niveaux et leurs exercices : le lanceur d'une arène choisit le niveau de chaque manche (12 décembre 2026)
   catalogue: async () => {
     await BOOT;
     const THEMES = { geologie: 'Géologie', agronomie: 'Agronomie', alim_sante: 'Alimentation & Santé', autres: 'Autres' };
     const out = [];
     for (const n of S.niveaux) {
       const d = await charger(n.slug);
-      out.push({ cle: n.slug, libelle: n.libelle, exercices: d.exercices.map(e =>
-        ({ exo: e.id, titre: e.titre, theme: THEMES[e.theme] || e.theme || '', duree: e.duree || DUREE_NIVEAU[n.slug] || 10, points: e.points || 0 })) });
+      out.push({ cle: n.slug, niveau: n.slug, libelle: n.libelle, exercices: d.exercices.map(e =>
+        ({ exo: e.id, titre: e.titre, theme: THEMES[e.theme] || e.theme || '', duree: e.duree || DUREE_NIVEAU[n.slug] || 10, points: e.points || 0, notions: e.tags || [] })) });
     }
     return out;
   },
